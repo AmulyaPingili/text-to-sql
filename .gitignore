@@ -1,0 +1,27 @@
+# Environment / secrets
+.env
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Source data (too large for git — distribute separately)
+Vendor-Payments_*.csv
+
+# Generated artifacts
+data/*.db
+
+# Query logs (generated; contain per-session query data)
+logs/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

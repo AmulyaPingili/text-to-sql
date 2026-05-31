@@ -1,0 +1,60 @@
+{
+  "roles": {
+    "public": {
+      "description": "Journalists, citizen researchers, academics. Aggregate only, no vendor names, no subcategory filter.",
+      "agency_scope": "all",
+      "allow_vendor": false,
+      "allow_subcategory_filter": false,
+      "aggregation_only": true
+    },
+    "oversight": {
+      "description": "Policy analysts, city councilmembers, legislators, budget auditors. Aggregate only, no vendor names, subcategory filter allowed.",
+      "agency_scope": "all",
+      "allow_vendor": false,
+      "allow_subcategory_filter": true,
+      "aggregation_only": true
+    },
+    "agency_staff": {
+      "description": "Agency budget officers, directors, procurement officers. Full detail for own agency only.",
+      "agency_scope": "own",
+      "allow_vendor": true,
+      "allow_subcategory_filter": true,
+      "aggregation_only": false,
+      "notes": "Enforce: WHERE Agy = {user.agency_id}"
+    },
+    "internal_finance": {
+      "description": "State CFO, auditors, finance analysts. Full detail across all agencies.",
+      "agency_scope": "all",
+      "allow_vendor": true,
+      "allow_subcategory_filter": true,
+      "aggregation_only": false
+    }
+  },
+  "users": {
+    "alice": {
+      "role": "internal_finance",
+      "agency_id": null,
+      "display": "Alice \u2014 Internal Finance"
+    },
+    "bob": {
+      "role": "agency_staff",
+      "agency_id": 107,
+      "display": "Bob \u2014 Health Care Authority"
+    },
+    "carol": {
+      "role": "agency_staff",
+      "agency_id": 461,
+      "display": "Carol \u2014 Ecology Dept"
+    },
+    "dave": {
+      "role": "public",
+      "agency_id": null,
+      "display": "Dave \u2014 Public Researcher"
+    },
+    "eve": {
+      "role": "oversight",
+      "agency_id": null,
+      "display": "Eve \u2014 Policy Analyst"
+    }
+  }
+}
